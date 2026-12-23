@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open GitHub — Upload Ethical Hacker Academy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #0b1020; color: #eef2ff; margin: 0; padding: 32px; }
+    .card { max-width: 820px; margin: 0 auto; background: #151f38; border: 2px solid #2c3e6b; border-radius: 18px; padding: 28px; }
+    h1 { margin-top: 0; color: #fff; }
+    p, li { color: #c9d5f0; line-height: 1.6; font-size: 17px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    a.btn { display: inline-block; padding: 14px 20px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #fff; }
+    .blue { background: #2563eb; }
+    .green { background: #16a34a; }
+    .gray { background: #334155; }
+    code { background: #0d1528; padding: 2px 7px; border-radius: 6px; color: #7dd3fc; }
+    .box { background: #0d1528; border: 1px solid #2c3e6b; border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .warn { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚀 Put Ethical Hacker Academy on GitHub (24/7)</h1>
+    <p>This file just opens the right GitHub pages for you. I can't upload to your account (that needs your login), but these buttons take you exactly where to go.</p>
+
+    <div class="btns">
+      <a class="btn blue" href="https://github.com/new" target="_blank" rel="noopener">1. Open GitHub — Create New Repo</a>
+      <a class="btn gray" href="https://www.google.com/search?q=github+create+new+repository" target="_blank" rel="noopener">Open Google Search</a>
+    </div>
+
+    <div class="box">
+      <h2 style="margin-top:0">Step-by-step (web upload, easiest)</h2>
+      <ol>
+        <li>Click <b>"1. Open GitHub — Create New Repo"</b> above. Log in if asked.</li>
+        <li>Name it something like <code>ethical-hacker-academy</code>. Choose <b>Public</b> (needed for free GitHub Pages). Click <b>Create repository</b>.</li>
+        <li>On the new repo page, click <b>"uploading an existing file"</b>.</li>
+        <li>Open the folder <code>EHS-FLAT</code> on your computer and <b>select ALL files</b> (Ctrl+A). Drag them into the GitHub upload area. <span class="warn">Do NOT upload a folder — upload the files themselves.</span></li>
+        <li>Click <b>Commit changes</b>.</li>
+        <li>Go to <b>Settings → Pages → Build and deployment</b>.</li>
+        <li>Set <b>Source</b> to <b>Deploy from a branch</b>, branch <b>main</b>, folder <b>/ (root)</b>. Click Save.</li>
+        <li>Wait a minute. Your site will be live at:<br><code>https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/</code></li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h2 style="margin-top:0">After your repo exists</h2>
+      <p>If your repo is already made, replace <code>YOUR-USERNAME/YOUR-REPO</code> in this link:</p>
+      <p><a class="btn green" id="uploadLink" href="https://github.com" target="_blank" rel="noopener">Open your repo upload page</a></p>
+      <p>
+        <label>Repo (username/repo): <input id="repo" placeholder="liam/ethical-hacker-academy" style="padding:10px;border-radius:8px;border:1px solid #445;color:#fff;background:#0b1020;width:320px;max-width:100%"></label>
+        <button onclick="setRepo()" style="padding:10px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">Set link</button>
+      </p>
+      <p id="repoHint" style="font-size:14px"></p>
+    </div>
+
+    <div class="box">
+      <h2 style="margin-top:0">Important</h2>
+      <ul>
+        <li><b>Upload files, not the folder.</b> Every file should sit in the repo root.</li>
+        <li><code>index.html</code> is the whole website — it's already built and ready.</li>
+        <li>Free GitHub Pages needs a <b>public</b> repo.</li>
+        <li>Progress (XP/hearts/streak) saves in each browser only.</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    function setRepo() {
+      const v = document.getElementById('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+      if (!v || !v.includes('/')) { document.getElementById('repoHint').textContent = 'Enter as username/repo'; return; }
+      const url = 'https://github.com/' + v + '/upload/main';
+      const a = document.getElementById('uploadLink');
+      a.href = url;
+      a.textContent = 'Open upload page for ' + v;
+      document.getElementById('repoHint').innerHTML = 'Upload link set: <code>' + url + '</code>';
+    }
+  </script>
+</body>
+</html>
